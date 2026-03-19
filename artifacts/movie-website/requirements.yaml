@@ -1,0 +1,19 @@
+packages:
+  "framer-motion": "Smooth page transitions and component animations"
+  "lucide-react": "High-quality icons"
+  "usehooks-ts": "For useDebounce and other utility hooks"
+
+images:
+  - path: "artifacts/movie-website/public/images/logo.png"
+    description: "Premium cinematic logo mark for CineMax, glowing red and gold film reel on pitch black background, minimalist and striking"
+    aspect_ratio: "1:1"
+  - path: "artifacts/movie-website/public/images/hero-fallback.png"
+    description: "Dramatic cinematic dark movie backdrop, subtle smoke and crimson neon lights, no text, dark mood"
+    aspect_ratio: "16:9"
+  - path: "artifacts/movie-website/public/images/poster-fallback.png"
+    description: "Dark moody movie poster placeholder with subtle dramatic lighting and abstract shapes, deep reds and blacks"
+    aspect_ratio: "3:4"
+
+notes:
+  - Expecting data from @workspace/api-client-react
+  - wouter is used for routing

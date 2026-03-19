@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Movie Streaming API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: movies
+    description: Movie operations
+  - name: genres
+    description: Genre operations
 paths:
   /healthz:
     get:
@@ -24,6 +27,83 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /movies:
+    get:
+      operationId: getMovies
+      tags: [movies]
+      summary: Get all movies
+      parameters:
+        - name: genre
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: trending
+          in: query
+          schema:
+            type: boolean
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of movies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Movie"
+  /movies/{id}:
+    get:
+      operationId: getMovie
+      tags: [movies]
+      summary: Get a movie by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Movie details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Movie"
+        "404":
+          description: Movie not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /genres:
+    get:
+      operationId: getGenres
+      tags: [genres]
+      summary: Get all genres
+      responses:
+        "200":
+          description: List of genres
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Genre"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +113,76 @@ components:
           type: string
       required:
         - status
-
+    Movie:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        originalTitle:
+          type: string
+        description:
+          type: string
+        posterUrl:
+          type: string
+        backdropUrl:
+          type: string
+        trailerUrl:
+          type: string
+        videoUrl:
+          type: string
+        releaseYear:
+          type: integer
+        duration:
+          type: integer
+        rating:
+          type: number
+        genres:
+          type: array
+          items:
+            type: string
+        cast:
+          type: array
+          items:
+            type: string
+        director:
+          type: string
+        featured:
+          type: boolean
+        trending:
+          type: boolean
+        views:
+          type: integer
+      required:
+        - id
+        - title
+        - description
+        - posterUrl
+        - backdropUrl
+        - releaseYear
+        - duration
+        - rating
+        - genres
+        - featured
+        - trending
+    Genre:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+      required:
+        - id
+        - name
+        - slug
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
