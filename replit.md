@@ -4,6 +4,15 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Movie Website
+
+The `artifacts/movie-website` React app displays movies using the OPhim public API (`ophim1.com`). The Express API server (`artifacts/api-server`) proxies requests to OPhim and transforms the responses to match our OpenAPI schema. Navigation uses slugs (e.g., `/movies/avengers-hoi-ket`), not integer IDs.
+
+Key OPhim API endpoints used:
+- `GET /danh-sach/phim-moi-cap-nhat?page=1` — new movies list
+- `GET /v1/api/tim-kiem?keyword=...` — search
+- `GET /phim/{slug}` — movie detail + episodes
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces

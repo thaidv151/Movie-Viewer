@@ -66,17 +66,17 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Movie"
-  /movies/{id}:
+  /movies/{slug}:
     get:
       operationId: getMovie
       tags: [movies]
-      summary: Get a movie by ID
+      summary: Get a movie by slug
       parameters:
-        - name: id
+        - name: slug
           in: path
           required: true
           schema:
-            type: integer
+            type: string
       responses:
         "200":
           description: Movie details
@@ -118,6 +118,8 @@ components:
       properties:
         id:
           type: integer
+        slug:
+          type: string
         title:
           type: string
         originalTitle:
@@ -156,6 +158,7 @@ components:
           type: integer
       required:
         - id
+        - slug
         - title
         - description
         - posterUrl

@@ -5,8 +5,8 @@ import { formatDuration } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 export default function MovieDetail() {
-  const { id } = useParams<{ id: string }>();
-  const { data: movie, isLoading, isError } = useGetMovie(Number(id));
+  const { slug } = useParams<{ slug: string }>();
+  const { data: movie, isLoading, isError } = useGetMovie(slug || "");
 
   if (isLoading) {
     return (
@@ -74,7 +74,7 @@ export default function MovieDetail() {
             </motion.div>
             
             <Link 
-              href={`/watch/${movie.id}`}
+              href={`/watch/${movie.slug}`}
               className="mt-6 w-full flex items-center justify-center gap-2 px-6 py-4 bg-primary text-primary-foreground rounded-xl font-bold text-lg hover:bg-primary/90 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(229,9,20,0.5)] transition-all duration-300"
             >
               <Play className="w-6 h-6 fill-current" />

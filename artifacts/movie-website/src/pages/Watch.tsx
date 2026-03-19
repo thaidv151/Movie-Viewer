@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import { useState, useRef } from "react";
 
 export default function Watch() {
-  const { id } = useParams<{ id: string }>();
-  const { data: movie, isLoading, isError } = useGetMovie(Number(id));
+  const { slug } = useParams<{ slug: string }>();
+  const { data: movie, isLoading, isError } = useGetMovie(slug || "");
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -23,7 +23,7 @@ export default function Watch() {
       <div className="h-screen w-screen bg-black flex flex-col items-center justify-center text-white">
         <h1 className="text-4xl font-display font-black text-primary mb-4">Lỗi Phát Video</h1>
         <p className="text-white/60 mb-8">Không thể tải nội dung phim này.</p>
-        <Link href={`/movies/${id}`} className="px-6 py-3 bg-white/10 border border-white/20 rounded-full hover:bg-white/20 transition-colors">
+        <Link href={`/movies/${slug}`} className="px-6 py-3 bg-white/10 border border-white/20 rounded-full hover:bg-white/20 transition-colors">
           Quay lại trang chi tiết
         </Link>
       </div>
@@ -68,7 +68,7 @@ export default function Watch() {
 
         {/* Top Bar */}
         <div className="absolute top-0 left-0 right-0 p-6 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
-          <Link href={`/movies/${movie.id}`} className="flex items-center gap-2 text-white hover:text-primary transition-colors bg-black/40 px-4 py-2 rounded-full backdrop-blur-md">
+          <Link href={`/movies/${movie.slug}`} className="flex items-center gap-2 text-white hover:text-primary transition-colors bg-black/40 px-4 py-2 rounded-full backdrop-blur-md">
             <ChevronLeft className="w-6 h-6" />
             <span className="font-medium hidden sm:inline">Quay Lại</span>
           </Link>

@@ -11,6 +11,7 @@ export interface HealthStatus {
 
 export interface Movie {
   id: number;
+  slug: string;
   title: string;
   originalTitle?: string;
   description: string;

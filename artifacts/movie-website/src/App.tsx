@@ -23,8 +23,8 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/search" component={Search} />
-      <Route path="/movies/:id" component={MovieDetail} />
-      <Route path="/watch/:id" component={Watch} />
+      <Route path="/movies/:slug" component={MovieDetail} />
+      <Route path="/watch/:slug" component={Watch} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -39,7 +39,7 @@ function App() {
       <WouterRouter base={base}>
         {/* Only wrap standard pages in AppLayout. Watch page can optionally be full screen but we keep header for navigation here except inside the watch component's own layout structure */}
         <Switch>
-          <Route path="/watch/:id">
+          <Route path="/watch/:slug">
             <Watch />
           </Route>
           <Route>

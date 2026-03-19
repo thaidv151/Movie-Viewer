@@ -16,7 +16,7 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
       transition={{ duration: 0.4, delay: index * 0.05 }}
       className="group relative flex-shrink-0 w-full"
     >
-      <Link href={`/movies/${movie.id}`} className="block relative w-full aspect-[2/3] rounded-2xl overflow-hidden bg-secondary">
+      <Link href={`/movies/${movie.slug}`} className="block relative w-full aspect-[2/3] rounded-2xl overflow-hidden bg-secondary">
         {/* Poster Image */}
         <img
           src={movie.posterUrl || `${import.meta.env.BASE_URL}images/poster-fallback.png`}

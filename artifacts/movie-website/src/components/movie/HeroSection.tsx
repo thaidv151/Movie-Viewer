@@ -83,14 +83,14 @@ export function HeroSection() {
 
               <div className="flex flex-wrap items-center gap-4">
                 <Link
-                  href={`/watch/${featured.id}`}
+                  href={`/watch/${featured.slug}`}
                   className="flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-bold text-lg hover:bg-primary/90 hover:scale-105 hover:shadow-[0_0_30px_rgba(229,9,20,0.5)] transition-all duration-300"
                 >
                   <Play className="w-6 h-6 fill-current" />
                   Xem Ngay
                 </Link>
                 <Link
-                  href={`/movies/${featured.id}`}
+                  href={`/movies/${featured.slug}`}
                   className="flex items-center gap-2 px-8 py-4 bg-white/10 text-white rounded-full font-bold text-lg backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all duration-300"
                 >
                   <Info className="w-6 h-6" />

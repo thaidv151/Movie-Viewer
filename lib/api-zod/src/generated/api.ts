@@ -29,6 +29,7 @@ export const GetMoviesQueryParams = zod.object({
 
 export const GetMoviesResponseItem = zod.object({
   id: zod.number(),
+  slug: zod.string(),
   title: zod.string(),
   originalTitle: zod.string().optional(),
   description: zod.string(),
@@ -49,14 +50,15 @@ export const GetMoviesResponseItem = zod.object({
 export const GetMoviesResponse = zod.array(GetMoviesResponseItem);
 
 /**
- * @summary Get a movie by ID
+ * @summary Get a movie by slug
  */
 export const GetMovieParams = zod.object({
-  id: zod.coerce.number(),
+  slug: zod.coerce.string(),
 });
 
 export const GetMovieResponse = zod.object({
   id: zod.number(),
+  slug: zod.string(),
   title: zod.string(),
   originalTitle: zod.string().optional(),
   description: zod.string(),
